@@ -1,0 +1,6 @@
+Smart Internship - LOCAL TEST ACCOUNTS (do not commit)
+
+
+Admin     username: admin      password: SlPr3sz8AQy6Ip
+Lecturer  username: lecturer1  password: 7fS09G0wLv389f
+Student   username: student1   password: evYXGATWcwAHAx
