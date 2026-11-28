@@ -1,0 +1,50 @@
+{% extends "accounts/app_base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block hero %}
+  {% for message in messages %}
+  <span class="toast enter" role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    {{ message }}
+  </span>
+  {% endfor %}
+  <h1 class="hero__title enter" style="--d:100ms">Hello, {{ user.get_full_name|default:user.username }}</h1>
+  <p class="hero__copy enter" style="--d:200ms">Here's your account at a glance.</p>
+{% endblock %}
+
+{% block content %}
+  <section class="box box--pad enter" style="--d:300ms" aria-labelledby="profile-title">
+    <h2 class="box__title" id="profile-title">Your profile</h2>
+    <div class="grid">
+      <div class="stat"><span class="stat__label">Username</span><span class="stat__value">{{ user.username }}</span></div>
+      <div class="stat"><span class="stat__label">Student ID</span><span class="stat__value">{{ user.student_id|default:"—" }}</span></div>
+      <div class="stat"><span class="stat__label">Faculty</span><span class="stat__value">{{ user.faculty|default:"—" }}</span></div>
+      <div class="stat"><span class="stat__label">Role</span><span class="pill pill--{{ role|lower|cut:' ' }}">{{ role }}</span></div>
+    </div>
+  </section>
+
+  <section class="enter" style="--d:420ms; display:flex; flex-direction:column; gap:14px" aria-labelledby="access-title">
+    <div class="section-head"><h2 class="box__title" id="access-title">Your access</h2></div>
+    <div class="grid grid--wide">
+      <div class="tile tile--current" aria-current="page">
+        <span class="tile__head">Dashboard <span class="pill pill--here">You're here</span></span>
+        <span class="tile__text">Open to every signed-in user.</span>
+      </div>
+      <a class="tile" href="{% url 'lecturer_dashboard' %}">
+        <span class="tile__head">Lecturer review {% if can_review %}<span class="pill pill--ok">Allowed</span>{% else %}<span class="pill pill--locked">Locked</span>{% endif %}</span>
+        <span class="tile__text">Lecturers and superusers only.</span>
+      </a>
+      {% if user.is_staff %}
+      <a class="tile" href="{% url 'admin:index' %}">
+        <span class="tile__head">Admin panel <span class="pill pill--ok">Allowed</span></span>
+        <span class="tile__text">Staff accounts manage users and groups.</span>
+      </a>
+      {% else %}
+      <div class="tile">
+        <span class="tile__head">Admin panel <span class="pill pill--locked">Locked</span></span>
+        <span class="tile__text">Staff accounts manage users and groups.</span>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
