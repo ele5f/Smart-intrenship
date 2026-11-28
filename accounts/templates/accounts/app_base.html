@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app">
+  <header class="night hero{% block hero_class %}{% endblock %}">
+    <div class="glow glow--bloom"></div>
+    <div class="glow glow--drift"></div>
+
+    <div class="wrap topbar">
+      <a href="{% url 'dashboard' %}" aria-label="Smart Internship home">{% include "partials/logo.html" with small=True %}</a>
+      <nav class="nav" aria-label="Main">
+        {% with current=request.resolver_match.url_name %}
+        {% if current == 'dashboard' %}<span class="nav__link" aria-current="page">Dashboard</span>{% else %}<a class="nav__link" href="{% url 'dashboard' %}">Dashboard</a>{% endif %}
+        {% if current == 'lecturer_dashboard' %}<span class="nav__link" aria-current="page">Lecturer</span>{% else %}<a class="nav__link" href="{% url 'lecturer_dashboard' %}">Lecturer</a>{% endif %}
+        {% endwith %}
+        {% if user.is_staff %}<a class="nav__link" href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        <span class="nav__sep" aria-hidden="true"></span>
+        <span class="nav__user">
+          <span class="avatar avatar--{{ role|lower|cut:' ' }}" aria-hidden="true">{% if user.first_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.username|slice:":2"|upper }}{% endif %}</span>
+          <span>{{ user.username }}</span>
+        </span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="nav__logout" type="submit">Log out</button>
+        </form>
+      </nav>
+    </div>
+
+    <div class="wrap hero__body">
+      {% block hero %}{% endblock %}
+    </div>
+  </header>
+
+  <main class="wrap content">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
