@@ -1,0 +1,613 @@
+{
+  "info": {
+    "name": "DTI412 Lab07 - Internship API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Create student profile (201)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/students/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"S2026001\",\n  \"gpa\": \"3.50\",\n  \"major\": \"Information Technology\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('profile_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Create request (201) - Screenshot 2",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/requests/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": {{profile_id}},\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Backend Intern\",\n  \"start_date\": \"2027-02-01\",\n  \"end_date\": \"2027-05-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set('request_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Invalid dates (400) - Screenshot 3",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/requests/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": {{profile_id}},\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Backend Intern\",\n  \"start_date\": \"2027-02-01\",\n  \"end_date\": \"2027-01-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 List requests (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/requests/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Retrieve request (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Full update PUT (200)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student\": {{profile_id}},\n  \"company_name\": \"TechCorp\",\n  \"position\": \"Full Stack Intern\",\n  \"start_date\": \"2027-02-01\",\n  \"end_date\": \"2027-05-01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Partial update PATCH (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"position\": \"API Intern\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Approve (200) - Screenshot 4",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/approve/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{lecturer_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{lecturer_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Reject (200)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/reject/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{lecturer_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{lecturer_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Student cannot approve (403)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/approve/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Lecturer cannot edit (403)",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{lecturer_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{lecturer_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"position\": \"X\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 403', () => pm.response.to.have.status(403));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Challenge A: nested create (201)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": "{{base_url}}/requests/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company_name\": \"DataWorks\",\n  \"position\": \"Backend Intern\",\n  \"start_date\": \"2027-02-01\",\n  \"end_date\": \"2027-05-01\",\n  \"student_detail\": {\n    \"student_id\": \"S2026001\",\n    \"gpa\": \"3.50\",\n    \"major\": \"Artificial Intelligence\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Challenge B: filter by status (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/requests/?status=REJECTED",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Challenge B: search company (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/requests/?search=TechCorp",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Delete request (204)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/requests/{{request_id}}/",
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{student_username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{student_password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api/v1"
+    },
+    {
+      "key": "student_username",
+      "value": "student1"
+    },
+    {
+      "key": "student_password",
+      "value": ""
+    },
+    {
+      "key": "lecturer_username",
+      "value": "lecturer1"
+    },
+    {
+      "key": "lecturer_password",
+      "value": ""
+    },
+    {
+      "key": "profile_id",
+      "value": ""
+    },
+    {
+      "key": "request_id",
+      "value": ""
+    }
+  ]
+}
